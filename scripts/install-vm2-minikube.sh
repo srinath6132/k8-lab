@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 sudo apt-get update
-sudo apt-get install -y ca-certificates curl gnupg apt-transport-https conntrack socat docker.io openssh-server
+sudo apt-get install -y ca-certificates curl gnupg apt-transport-https conntrack socat util-linux docker.io openssh-server
 sudo systemctl enable --now docker ssh
 sudo usermod -aG docker "$USER"
 
@@ -20,5 +20,5 @@ curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 |
 
 echo
 echo "Log out/in, then run:"
-echo "minikube start --driver=docker --cpus=4 --memory=6144"
+echo "minikube start --driver=docker --cpus=2 --memory=6144"
 echo "kubectl get nodes"
